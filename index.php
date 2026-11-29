@@ -42,6 +42,7 @@ if ($testsession) {
 }
 
 if (isloggedin() && !isguestuser() && !$testsession && $_SERVER['REQUEST_METHOD'] !== 'POST') {
+    unset($SESSION->lj_saml_auto);
     redirect($coursesurl);
 }
 
@@ -54,11 +55,14 @@ foreach (get_enabled_auth_plugins() as $authname) {
 }
 
 // The app already passed Microsoft 365, so continue that session instead of asking again.
+// A recent attempt still shows the form, so a failed return cannot bounce forever.
+$samlat = (int) ($SESSION->lj_saml_auto ?? 0);
+$samlrecent = $samlat !== 0 && (time() - $samlat) < 60;
 if (local_learningjourneylogin_is_app()
     && $_SERVER['REQUEST_METHOD'] !== 'POST'
     && $errormsg === ''
     && empty($SESSION->ljloginerrormsg)
-    && empty($SESSION->lj_saml_auto)
+    && !$samlrecent
 ) {
     $samlurl = local_learningjourneylogin_saml_url();
     if ($samlurl !== null) {

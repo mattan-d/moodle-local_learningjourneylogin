@@ -174,25 +174,79 @@ function local_learningjourneylogin_is_site_home_url(string $url): bool {
 }
 
 /**
+ * Core login page. A second sign-in often returns here, then Moodle opens its own home page.
+ *
+ * @param string|null $script Path relative to wwwroot, as in $SCRIPT.
+ * @return bool
+ */
+function local_learningjourneylogin_is_core_login_script(?string $script): bool {
+    $path = '/' . ltrim((string) $script, '/');
+    $path = rtrim($path, '/');
+    return $path === '/login' || $path === '/login/index.php';
+}
+
+/**
+ * Whether a return address is the core login page.
+ *
+ * @param string $url
+ * @return bool
+ */
+function local_learningjourneylogin_is_core_login_url(string $url): bool {
+    global $CFG;
+
+    $url = trim($url);
+    if ($url === '') {
+        return false;
+    }
+    $parts = parse_url($url);
+    if ($parts === false) {
+        return false;
+    }
+    if (!empty($parts['host'])) {
+        $home = parse_url($CFG->wwwroot);
+        if (strcasecmp((string) $parts['host'], (string) ($home['host'] ?? '')) !== 0) {
+            return false;
+        }
+    }
+    return local_learningjourneylogin_is_core_login_script($parts['path'] ?? '');
+}
+
+/**
  * Keep a specific return address, and send Moodle's front page to the course list.
  *
  * @param string $url
  * @return string
  */
 function local_learningjourneylogin_course_list_or(string $url): string {
-    if ($url === '' || local_learningjourneylogin_is_site_home_url($url)) {
+    if ($url === '' || local_learningjourneylogin_is_site_home_url($url) || local_learningjourneylogin_is_core_login_url($url)) {
         return local_learningjourneylogin_courses_url()->out(false);
     }
     return $url;
 }
 
 /**
- * In the app, a logged-in visit to Moodle's front page opens the course list instead.
+ * Send the app to another page and stop setup.
+ *
+ * redirect() throws, and the after_config hook swallows that exception.
+ *
+ * @param string $url
+ * @return void
+ */
+function local_learningjourneylogin_redirect_now(string $url): void {
+    header('Location: ' . $url, true, 303);
+    exit;
+}
+
+/**
+ * In the app, Moodle's front page and a second sign-in open the course list.
+ *
+ * A logged-out visit to the front page opens the portal login. One short-lived
+ * cookie stops that hop from repeating when Microsoft returns to the site root.
  *
  * @return void
  */
 function local_learningjourneylogin_after_config(): void {
-    global $SCRIPT;
+    global $SCRIPT, $SESSION;
 
     if (!local_learningjourneylogin_is_app()) {
         return;
@@ -200,16 +254,39 @@ function local_learningjourneylogin_after_config(): void {
     if ((defined('AJAX_SCRIPT') && AJAX_SCRIPT) || (defined('WS_SERVER') && WS_SERVER)) {
         return;
     }
-    if (!isloggedin() || isguestuser()) {
-        return;
-    }
-    if (!local_learningjourneylogin_is_moodle_home_script($SCRIPT)) {
+
+    $courses = local_learningjourneylogin_courses_url()->out(false);
+    $method = (string) ($_SERVER['REQUEST_METHOD'] ?? 'GET');
+
+    if (local_learningjourneylogin_is_core_login_script($SCRIPT)) {
+        $wants = (string) ($SESSION->wantsurl ?? '');
+        if ($wants === '' || local_learningjourneylogin_is_site_home_url($wants) || local_learningjourneylogin_is_core_login_url($wants)) {
+            $SESSION->wantsurl = $courses;
+        }
+        if ($method === 'GET' && isloggedin() && !isguestuser()) {
+            local_learningjourneylogin_redirect_now(local_learningjourneylogin_course_list_or((string) $SESSION->wantsurl));
+        }
         return;
     }
 
-    $target = local_learningjourneylogin_courses_url()->out(false);
-    header('Location: ' . $target, true, 303);
-    exit;
+    if (!local_learningjourneylogin_is_moodle_home_script($SCRIPT)) {
+        return;
+    }
+    if (isloggedin() && !isguestuser()) {
+        local_learningjourneylogin_redirect_now($courses);
+    }
+    if (!empty($_COOKIE['lj_home_once'])) {
+        return;
+    }
+
+    setcookie('lj_home_once', '1', [
+        'expires' => time() + 20,
+        'path' => '/',
+        'secure' => true,
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
+    local_learningjourneylogin_redirect_now(local_learningjourneylogin_login_url()->out(false));
 }
 
 /**
