@@ -19,6 +19,7 @@ $string['coursesintro'] = 'Courses with content-only mode enabled.';
 $string['coursescount'] = '{$a} courses';
 $string['nocourses'] = 'There are no learning journey courses to show yet.';
 $string['entercourse'] = 'Enter course';
+$string['startjourney'] = 'Start the learning journey';
 $string['enrolled'] = 'Enrolled';
 $string['hiddencourse'] = 'Hidden';
 $string['footernav'] = 'Main navigation';

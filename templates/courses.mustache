@@ -6,6 +6,18 @@
     Grid of courses that use the learningjourney format, with content-only chrome.
 }}
 <div class="ljcatalog">
+    {{#single}}
+        <section class="lj-poster" aria-label="{{course.fullname}}">
+            {{#course.hasimage}}
+                <img class="lj-poster__image" src="{{course.image}}" alt="">
+            {{/course.hasimage}}
+            {{^course.hasimage}}
+                <img class="lj-poster__image" src="{{course.placeholder}}" alt="">
+            {{/course.hasimage}}
+            <a class="lj-poster__go" href="{{course.url}}">{{startlabel}}</a>
+        </section>
+    {{/single}}
+    {{^single}}
     <div class="ljcatalog-introblock">
         <h1 class="ljcatalog-title">{{heading}}</h1>
         <p class="ljcatalog-intro">{{intro}}</p>
@@ -51,4 +63,5 @@
     {{^hascourses}}
         <p class="ljcatalog-empty">{{nocourses}}</p>
     {{/hascourses}}
+    {{/single}}
 </div>

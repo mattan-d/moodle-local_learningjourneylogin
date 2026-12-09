@@ -19,6 +19,7 @@ $string['coursesintro'] = 'קורסים במצב תוכן בלבד.';
 $string['coursescount'] = '{$a} קורסים';
 $string['nocourses'] = 'אין כרגע מסלולי למידה להצגה.';
 $string['entercourse'] = 'כניסה לקורס';
+$string['startjourney'] = 'להתחלת מסע הלמידה';
 $string['enrolled'] = 'רשום';
 $string['hiddencourse'] = 'מוסתר';
 $string['footernav'] = 'ניווט ראשי';

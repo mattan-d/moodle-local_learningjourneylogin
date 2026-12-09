@@ -252,3 +252,70 @@ body.ljlogin-courses-body.lj-content-only .lj-contentonly-header {
     color: #94a3b8;
 }
 
+/* One journey fills the page between the header and the footer. */
+body.ljlogin-courses-body.lj-one-journey {
+    overflow: hidden;
+}
+
+body.ljlogin-courses-body.lj-one-journey.lj-content-only .embedded-main {
+    padding: 0 !important;
+}
+
+.lj-poster {
+    position: fixed;
+    z-index: 1;
+    inset-inline: 0;
+    top: 4.9rem;
+    bottom: var(--lj-footer-height, 5.75rem);
+    background: #0b1220;
+    overflow: hidden;
+}
+
+.lj-poster__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.lj-poster__go {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    right: 0;
+    top: 62%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    max-width: calc(100% - 2.5rem);
+    min-height: 3.15rem;
+    margin-inline: auto;
+    padding: 0.8rem 1.45rem;
+    border-radius: 999px;
+    background: #fff;
+    color: #041018;
+    font-size: 1.05rem;
+    font-weight: 800;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+}
+
+.lj-poster__go:hover,
+.lj-poster__go:focus {
+    background: #f8fafc;
+    color: #041018;
+    text-decoration: none;
+}
+
+body.ljlogin-courses-body.lj-content-only.lj-dark-mode a.lj-poster__go,
+body.ljlogin-courses-body.lj-content-only.lj-dark-mode a.lj-poster__go:hover,
+body.ljlogin-courses-body.lj-content-only.lj-dark-mode a.lj-poster__go:focus {
+    color: #041018;
+}
+

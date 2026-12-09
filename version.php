@@ -4,8 +4,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_learningjourneylogin';
-$plugin->version   = 2026112901;
-$plugin->release   = '1.0.9';
+$plugin->version   = 2026120900;
+$plugin->release   = '1.0.10';
 $plugin->maturity  = MATURITY_STABLE;
 // Same floor as format_learningjourney, so the portal can be installed on that site.
 $plugin->requires  = 2022100100;

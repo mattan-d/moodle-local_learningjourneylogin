@@ -20,7 +20,7 @@ $PAGE->set_heading(get_string('coursesheading', 'local_learningjourneylogin'));
 // Same chrome as the learning journey (app) course pages.
 $PAGE->add_body_class('ljlogin-body ljlogin-courses-body lj-content-only lj-dark-mode');
 $PAGE->requires->css(new moodle_url('/course/format/learningjourneyapp/styles.css'));
-$PAGE->requires->css(new moodle_url('/local/learningjourneylogin/styles.css'));
+$PAGE->requires->css(new moodle_url('/local/learningjourneylogin/styles.css', ['v' => 2026120900]));
 
 if (!isloggedin() || isguestuser()) {
     redirect(local_learningjourneylogin_login_url());
@@ -31,6 +31,10 @@ require_once($CFG->dirroot . '/course/format/learningjourneyapp/lib.php');
 
 $courses = local_learningjourneylogin_get_courses();
 $count = count($courses);
+$single = $count === 1;
+if ($single) {
+    $PAGE->add_body_class('lj-one-journey');
+}
 
 $PAGE->requires->js_call_amd('format_learningjourneyapp/contentonly', 'init');
 
@@ -40,6 +44,9 @@ echo $OUTPUT->render_from_template('local_learningjourneylogin/courses', [
     'intro' => get_string('coursesintro', 'local_learningjourneylogin'),
     'countlabel' => get_string('coursescount', 'local_learningjourneylogin', $count),
     'hascourses' => $count > 0,
+    'single' => $single,
+    'course' => $single ? $courses[0] : null,
+    'startlabel' => get_string('startjourney', 'local_learningjourneylogin'),
     'nocourses' => get_string('nocourses', 'local_learningjourneylogin'),
     'courses' => $courses,
     'enterlabel' => get_string('entercourse', 'local_learningjourneylogin'),
