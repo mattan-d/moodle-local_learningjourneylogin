@@ -121,6 +121,73 @@ function local_learningjourneylogin_courses_url(): moodle_url {
 }
 
 /**
+ * Personalized entry greeting for the signed-in learner.
+ *
+ * Example: "אודליה, איזה כיף שאת כאן 😊"
+ *
+ * @param stdClass|null $user Defaults to the current user.
+ * @return string Empty when there is no first name to greet.
+ */
+function local_learningjourneylogin_welcome_greeting(?stdClass $user = null): string {
+    global $USER;
+
+    $user = $user ?? $USER;
+    if (empty($user) || empty($user->id) || isguestuser($user)) {
+        return '';
+    }
+
+    $firstname = trim(format_string((string) ($user->firstname ?? ''), true));
+    if ($firstname === '') {
+        return '';
+    }
+
+    $stringid = local_learningjourneylogin_user_is_female($user)
+        ? 'welcomegreetingfemale'
+        : 'welcomegreetingmale';
+
+    return get_string($stringid, 'local_learningjourneylogin', $firstname);
+}
+
+/**
+ * Best-effort feminine/masculine choice for Hebrew welcome copy.
+ *
+ * Uses a custom profile field when present; otherwise defaults to feminine
+ * (matching the product greeting style).
+ *
+ * @param stdClass $user
+ * @return bool
+ */
+function local_learningjourneylogin_user_is_female(stdClass $user): bool {
+    if (!isset($user->profile) || !is_array($user->profile)) {
+        global $CFG;
+        require_once($CFG->dirroot . '/user/profile/lib.php');
+        profile_load_custom_fields($user);
+    }
+
+    $raw = '';
+    if (!empty($user->profile) && is_array($user->profile)) {
+        foreach (['gender', 'sex', 'Gender', 'מין'] as $key) {
+            if (!empty($user->profile[$key])) {
+                $raw = (string) $user->profile[$key];
+                break;
+            }
+        }
+    }
+
+    if ($raw === '') {
+        return true;
+    }
+
+    $value = core_text::strtolower(trim($raw));
+    $male = ['m', 'male', 'man', 'זכר', 'ז', '1', 'masculine'];
+    if (in_array($value, $male, true)) {
+        return false;
+    }
+
+    return true;
+}
+
+/**
  * Whether this request is the learning journey Android app.
  *
  * @return bool

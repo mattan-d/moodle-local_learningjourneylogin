@@ -14,11 +14,17 @@
             {{^course.hasimage}}
                 <img class="lj-poster__image" src="{{course.placeholder}}" alt="">
             {{/course.hasimage}}
+            {{#haswelcome}}
+                <p class="lj-poster__welcome">{{welcome}}</p>
+            {{/haswelcome}}
             <a class="lj-poster__go" href="{{course.url}}">{{startlabel}}</a>
         </section>
     {{/single}}
     {{^single}}
     <div class="ljcatalog-introblock">
+        {{#haswelcome}}
+            <p class="ljcatalog-welcome">{{welcome}}</p>
+        {{/haswelcome}}
         <h1 class="ljcatalog-title">{{heading}}</h1>
         <p class="ljcatalog-intro">{{intro}}</p>
         <p class="ljcatalog-count">{{countlabel}}</p>

@@ -232,6 +232,15 @@ body.ljlogin-courses-body.lj-content-only .lj-contentonly-header {
     margin-bottom: 1.25rem;
 }
 
+.ljcatalog-welcome {
+    margin: 0 0 0.65rem;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #f8fafc;
+    letter-spacing: -0.01em;
+}
+
 .ljcatalog-title {
     margin: 0;
     font-size: 1.7rem;
@@ -278,6 +287,26 @@ body.ljlogin-courses-body.lj-one-journey.lj-content-only .embedded-main {
     height: 100%;
     object-fit: cover;
     object-position: center;
+}
+
+.lj-poster__welcome {
+    position: absolute;
+    z-index: 2;
+    left: 1.25rem;
+    right: 1.25rem;
+    top: 1.35rem;
+    margin: 0;
+    padding: 0.7rem 1rem;
+    border-radius: 1rem;
+    background: rgba(4, 16, 24, 0.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #fff;
+    font-size: clamp(1.15rem, 4.2vw, 1.55rem);
+    font-weight: 800;
+    line-height: 1.35;
+    text-align: center;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
 }
 
 .lj-poster__go {
