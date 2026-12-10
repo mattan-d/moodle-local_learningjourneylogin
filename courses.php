@@ -20,7 +20,7 @@ $PAGE->set_heading(get_string('coursesheading', 'local_learningjourneylogin'));
 // Same chrome as the learning journey (app) course pages.
 $PAGE->add_body_class('ljlogin-body ljlogin-courses-body lj-content-only lj-dark-mode');
 $PAGE->requires->css(new moodle_url('/course/format/learningjourneyapp/styles.css'));
-$PAGE->requires->css(new moodle_url('/local/learningjourneylogin/styles.css', ['v' => 2026121000]));
+$PAGE->requires->css(new moodle_url('/local/learningjourneylogin/styles.css', ['v' => 2026121001]));
 
 if (!isloggedin() || isguestuser()) {
     redirect(local_learningjourneylogin_login_url());
