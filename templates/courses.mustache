@@ -19,7 +19,7 @@
             {{/haswelcome}}
             <div class="lj-poster__mid">
                 {{#course.hassummary}}
-                    <p class="lj-poster__summary">{{course.summary}}</p>
+                    <div class="lj-poster__summary">{{{course.summaryhtml}}}</div>
                 {{/course.hassummary}}
                 <a class="lj-poster__go" href="{{course.url}}">{{startlabel}}</a>
             </div>

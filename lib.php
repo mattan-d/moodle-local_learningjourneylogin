@@ -397,12 +397,20 @@ function local_learningjourneylogin_get_courses(): array {
 
         $context = context_course::instance($course->id);
         $summary = '';
+        $summaryhtml = '';
         if (!empty($course->summary)) {
-            $summary = shorten_text(strip_tags(format_text(
+            // Poster keeps editor HTML (paragraphs / line breaks); cards use plain text.
+            $summaryhtml = trim(format_text(
                 $course->summary,
                 (int) $course->summaryformat,
-                ['context' => $context, 'para' => false]
-            )), 240);
+                [
+                    'context' => $context,
+                    'para' => true,
+                    'overflowdiv' => false,
+                    'filter' => true,
+                ]
+            ));
+            $summary = shorten_text(html_to_text($summaryhtml, 0, false), 240);
         }
 
         $image = local_learningjourneylogin_course_image($course);
@@ -412,7 +420,8 @@ function local_learningjourneylogin_get_courses(): array {
             'shortname' => format_string($course->shortname, true, ['context' => $context]),
             'category' => format_string($course->categoryname ?? ''),
             'summary' => $summary,
-            'hassummary' => $summary !== '',
+            'summaryhtml' => $summaryhtml,
+            'hassummary' => $summaryhtml !== '',
             'url' => (new moodle_url('/course/view.php', ['id' => $course->id]))->out(false),
             'image' => $image,
             'hasimage' => $image !== null,

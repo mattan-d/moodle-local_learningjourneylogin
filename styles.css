@@ -340,6 +340,14 @@ body.ljlogin-courses-body.lj-one-journey.lj-content-only .embedded-main {
     text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
 }
 
+.lj-poster__summary p {
+    margin: 0 0 0.55em;
+}
+
+.lj-poster__summary p:last-child {
+    margin-bottom: 0;
+}
+
 .lj-poster__go {
     position: relative;
     z-index: 2;
