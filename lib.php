@@ -402,7 +402,7 @@ function local_learningjourneylogin_get_courses(): array {
                 $course->summary,
                 (int) $course->summaryformat,
                 ['context' => $context, 'para' => false]
-            )), 180);
+            )), 240);
         }
 
         $image = local_learningjourneylogin_course_image($course);

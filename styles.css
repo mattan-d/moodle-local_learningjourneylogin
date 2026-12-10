@@ -309,20 +309,47 @@ body.ljlogin-courses-body.lj-one-journey.lj-content-only .embedded-main {
     text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
 }
 
-.lj-poster__go {
+.lj-poster__mid {
     position: absolute;
     z-index: 2;
-    left: 0;
-    right: 0;
-    top: 62%;
+    left: 1.25rem;
+    right: 1.25rem;
+    top: 52%;
     transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.1rem;
+    max-width: 34rem;
+    margin-inline: auto;
+    width: auto;
+}
+
+.lj-poster__summary {
+    margin: 0;
+    padding: 0.85rem 1.1rem;
+    border-radius: 1rem;
+    background: rgba(4, 16, 24, 0.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #fff;
+    font-size: clamp(1rem, 3.6vw, 1.2rem);
+    font-weight: 600;
+    line-height: 1.45;
+    text-align: center;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+}
+
+.lj-poster__go {
+    position: relative;
+    z-index: 2;
     display: flex;
     align-items: center;
     justify-content: center;
     width: fit-content;
-    max-width: calc(100% - 2.5rem);
+    max-width: 100%;
     min-height: 3.15rem;
-    margin-inline: auto;
+    margin: 0;
     padding: 0.8rem 1.45rem;
     border-radius: 999px;
     background: #fff;
